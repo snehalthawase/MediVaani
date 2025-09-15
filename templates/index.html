@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🧑‍⚕️ SakhiAI – Medical Report Explainer</title>
+</head>
+
+<body>
+    <h1>📝 Upload Medical Report Image</h1>
+
+    <form action="/" method="post" enctype="multipart/form-data">
+        <input type="file" name="file" accept="image/png, image/jpeg" required><br><br>
+
+        <input type="text" name="language" placeholder="Select Language for Explanation">
+
+        <button type="submit">Upload & Convert</button>
+    </form>
+
+    <!-- {% if raw_text %}
+    <hr>
+    <h2>📜 Raw OCR Output</h2>
+    <pre>{{ raw_text }}</pre>
+    {% endif %}
+
+    {% if formatted_text %}
+    <hr>
+    <h2>✨ Formatted OCR Text</h2>
+    <pre>{{ formatted_text }}</pre>
+    {% endif %} -->
+
+    {% if explanation %}
+    <hr>
+    <h2>💡 Simplified Explanation</h2>
+    <p>{{ explanation }}</p>
+    {% endif %}
+
+    {% if error_message %}
+    <hr>
+    <h2 style="color: red;">⚠️ Error</h2>
+    <pre>{{ error_message }}</pre>
+    {% endif %}
+
+</body>
+
+</html>
