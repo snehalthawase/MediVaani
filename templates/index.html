@@ -1,47 +1,180 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>🧑‍⚕️ SakhiAI – Medical Report Explainer</title>
+    <title>🧑‍⚕️ Medivaani – Medical Report Explainer</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #e3f2fd, #ffffff);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .container {
+            background: #ffffff;
+            width: 100%;
+            max-width: 700px;
+            padding: 35px;
+            border-radius: 18px;
+            box-shadow: 0 12px 45px rgba(0, 0, 0, 0.12);
+        }
+
+        h1 {
+            text-align: center;
+            color: #1565c0;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #555;
+            margin-bottom: 30px;
+            font-size: 15px;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        label {
+            font-weight: 600;
+            color: #333;
+        }
+
+        input[type="file"],
+        input[type="text"] {
+            padding: 12px;
+            font-size: 15px;
+            border-radius: 10px;
+            border: 1px solid #ccc;
+        }
+
+        input[type="text"] {
+            outline-color: #1976d2;
+        }
+
+        button {
+            padding: 14px;
+            font-size: 16px;
+            font-weight: bold;
+            background: linear-gradient(135deg, #1976d2, #0288d1);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: 0.3s ease;
+        }
+
+        button:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 6px 15px rgba(25, 118, 210, 0.4);
+        }
+
+        hr {
+            margin: 30px 0;
+            border: none;
+            height: 1px;
+            background: #e0e0e0;
+        }
+
+        h2 {
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .result-box {
+            background: #f5faff;
+            padding: 18px;
+            border-radius: 12px;
+            line-height: 1.7;
+            font-size: 15px;
+            color: #222;
+        }
+
+        audio {
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        .error-box {
+            background: #ffebee;
+            color: #c62828;
+            padding: 16px;
+            border-radius: 12px;
+            white-space: pre-wrap;
+            font-size: 14px;
+        }
+
+        .footer-note {
+            text-align: center;
+            margin-top: 25px;
+            font-size: 13px;
+            color: #777;
+        }
+    </style>
 </head>
 
 <body>
-    <h1>📝 Upload Medical Report Image</h1>
+
+<div class="container">
+
+    <h1>🧑‍⚕️ SakhiAI</h1>
+    <div class="subtitle">
+        AI-powered explanation of medical reports in simple language
+    </div>
 
     <form action="/" method="post" enctype="multipart/form-data">
-        <input type="file" name="file" accept="image/png, image/jpeg" required><br><br>
 
-        <input type="text" name="language" placeholder="Select Language for Explanation">
+        <label>Upload Medical Report Image</label>
+        <input type="file" name="file" accept="image/png, image/jpeg" required>
 
-        <button type="submit">Upload & Convert</button>
+        <label>Preferred Language</label>
+        <input type="text"
+               name="language"
+               placeholder="e.g. Hindi, Marathi, English"
+               required>
+
+        <button type="submit">Upload & Analyze</button>
     </form>
-
-    <!-- {% if raw_text %}
-    <hr>
-    <h2>📜 Raw OCR Output</h2>
-    <pre>{{ raw_text }}</pre>
-    {% endif %}
-
-    {% if formatted_text %}
-    <hr>
-    <h2>✨ Formatted OCR Text</h2>
-    <pre>{{ formatted_text }}</pre>
-    {% endif %} -->
 
     {% if explanation %}
     <hr>
     <h2>💡 Simplified Explanation</h2>
-    <p>{{ explanation }}</p>
+    <div class="result-box">
+        {{ explanation }}
+    </div>
+    {% endif %}
+
+    {% if audio_url %}
+    <hr>
+    <h2>🔊 Audio Explanation</h2>
+    <audio controls>
+        <source src="{{ audio_url }}" type="audio/wav">
+        Your browser does not support the audio element.
+    </audio>
     {% endif %}
 
     {% if error_message %}
     <hr>
     <h2 style="color: red;">⚠️ Error</h2>
-    <pre>{{ error_message }}</pre>
+    <div class="error-box">
+        {{ error_message }}
+    </div>
     {% endif %}
 
-</body>
+    <div class="footer-note">
+        SakhiAI • Making medical reports easy to understand
+    </div>
 
+</div>
+
+</body>
 </html>

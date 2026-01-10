@@ -1,6 +1,6 @@
-streamlit
-opencv-python
+flask
+opencv-python-headless
 pytesseract
-regex
+requests
 Pillow
-textblob
+gunicorn
